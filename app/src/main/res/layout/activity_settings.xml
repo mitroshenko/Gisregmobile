@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Activity для настроек приложения
+    Горизонтальная ориентация
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:padding="16dp">
+
+    <!-- Заголовок -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="8dp"
+        android:text="Настройки"
+        android:textColor="#212121"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Секция: Сервер -->
+    <TextView
+        android:id="@+id/tvServerLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Сервер"
+        android:textColor="#424242"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+    <!-- Адрес сервера -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilServerUrl"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="Адрес сервера"
+        app:layout_constraintTop_toBottomOf="@id/tvServerLabel">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etServerUrl"
+            android:inputType="textUri"
+            android:text="http://example.com/api" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Порт сервера -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilServerPort"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="Порт"
+        app:layout_constraintTop_toBottomOf="@id/tilServerUrl">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etServerPort"
+            android:inputType="number"
+            android:text="8080" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- API ключ -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilApiKey"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Password"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="API ключ"
+        app:endIconMode="password_toggle"
+        app:layout_constraintTop_toBottomOf="@id/tilServerPort">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etApiKey"
+            android:inputType="textPassword" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Кнопка: Проверить соединение -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnTestConnection"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:text="Проверить соединение"
+        app:layout_constraintTop_toBottomOf="@id/tilApiKey" />
+
+    <!-- Разделитель -->
+    <View
+        android:id="@+id/divider1"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:background="#E0E0E0"
+        app:layout_constraintTop_toBottomOf="@id/btnTestConnection" />
+
+    <!-- Секция: Данные -->
+    <TextView
+        android:id="@+id/tvDataLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Данные"
+        android:textColor="#424242"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/divider1" />
+
+    <!-- Путь к базе данных -->
+    <TextView
+        android:id="@+id/tvDbPathLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Путь к базе данных:"
+        android:textColor="#616161"
+        android:textSize="12sp"
+        app:layout_constraintTop_toBottomOf="@id/tvDataLabel" />
+
+    <TextView
+        android:id="@+id/tvDbPath"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="/data/data/com.gisreg.mobile/databases/burials.db"
+        android:textColor="#212121"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tvDbPathLabel" />
+
+    <!-- Кнопки: Экспорт/Импорт -->
+    <LinearLayout
+        android:id="@+id/llDataButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/tvDbPath">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnExportData"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="Экспорт БД" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnImportData"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:text="Импорт БД" />
+
+    </LinearLayout>
+
+    <!-- Разделитель -->
+    <View
+        android:id="@+id/divider2"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:background="#E0E0E0"
+        app:layout_constraintTop_toBottomOf="@id/llDataButtons" />
+
+    <!-- Секция: Фото -->
+    <TextView
+        android:id="@+id/tvPhotoLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Фотографии"
+        android:textColor="#424242"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/divider2" />
+
+    <!-- Качество фото -->
+    <TextView
+        android:id="@+id/tvPhotoQualityLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Качество фото"
+        android:textColor="#616161"
+        android:textSize="12sp"
+        app:layout_constraintTop_toBottomOf="@id/tvPhotoLabel" />
+
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderPhotoQuality"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:valueFrom="50"
+        android:valueTo="100"
+        android:stepSize="10"
+        android:value="80"
+        app:layout_constraintTop_toBottomOf="@id/tvPhotoQualityLabel" />
+
+    <!-- Размер фото -->
+    <TextView
+        android:id="@+id/tvPhotoSizeLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Максимальный размер фото"
+        android:textColor="#616161"
+        android:textSize="12sp"
+        app:layout_constraintTop_toBottomOf="@id/sliderPhotoQuality" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chipGroupPhotoSize"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:selectionRequired="true"
+        app:singleSelection="true"
+        app:layout_constraintTop_toBottomOf="@id/tvPhotoSizeLabel">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipSize1024"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1024x1024" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipSize2048"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2048x2048"
+            android:checked="true" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipSize4096"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="4096x4096" />
+
+    </com.google.android.material.chip.ChipGroup>
+
+    <!-- Разделитель -->
+    <View
+        android:id="@+id/divider3"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:background="#E0E0E0"
+        app:layout_constraintTop_toBottomOf="@id/chipGroupPhotoSize" />
+
+    <!-- Секция: О приложении -->
+    <TextView
+        android:id="@+id/tvAboutLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="О приложении"
+        android:textColor="#424242"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/divider3" />
+
+    <TextView
+        android:id="@+id/tvVersion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Версия: 1.0.0"
+        android:textColor="#616161"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tvAboutLabel" />
+
+    <!-- Кнопка: Очистить все данные -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnClearData"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:text="Очистить все данные"
+        android:textColor="#D32F2F"
+        app:layout_constraintTop_toBottomOf="@id/tvVersion" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

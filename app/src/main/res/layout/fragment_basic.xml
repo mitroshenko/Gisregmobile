@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Фрагмент основных данных захоронения (BasicFragment)
+    Тип захоронения, уход, ограда, ряд, место, размер
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:padding="16dp">
+
+    <!-- Заголовок -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="8dp"
+        android:text="Основные данные"
+        android:textColor="#212121"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Секция: Тип захоронения -->
+    <TextView
+        android:id="@+id/tvBurialTypeLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Тип захоронения"
+        android:textColor="#616161"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+    <!-- Горизонтальный ряд кнопок типа захоронения -->
+    <LinearLayout
+        android:id="@+id/llBurialType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/tvBurialTypeLabel">
+
+        <!-- Кнопка: Обычное -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOrdinary"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="Обычное"
+            android:textSize="12sp" />
+
+        <!-- Кнопка: Воинское -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMilitary"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:text="Воинское"
+            android:textSize="12sp" />
+
+        <!-- Кнопка: Почетное -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHonorable"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:text="Почетное"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+
+    <!-- Секция: Ухоженное / Ограда -->
+    <LinearLayout
+        android:id="@+id/llToggles"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/llBurialType">
+
+        <!-- Ухоженное -->
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/switchCared"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Ухоженное"
+            android:textColor="#212121"
+            android:textSize="14sp" />
+
+        <!-- Ограда -->
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/switchFence"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Ограда"
+            android:textColor="#212121"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+    <!-- Секция: Ряд и Место -->
+    <LinearLayout
+        android:id="@+id/llRowPlace"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/llToggles">
+
+        <!-- Ряд -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilRow"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:hint="Ряд">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etRow"
+                android:inputType="number"
+                android:maxLines="1"
+                android:text="1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Место -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPlace"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:hint="Место">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPlace"
+                android:inputType="number"
+                android:maxLines="1"
+                android:text="1" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+    <!-- Кнопки Н/Р и Н/Р/Р -->
+    <LinearLayout
+        android:id="@+id/llRowButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/llRowPlace">
+
+        <!-- Кнопка: Новый ряд (Н/Р) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNewRow"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="Н/Р"
+            android:textAllCaps="false" />
+
+        <!-- Кнопка: Новый ряд, обратный отсчёт (Н/Р/Р) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNewRowReverse"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:text="Н/Р/Р"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+
+    <!-- Размер -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilSize"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="Размер">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etSize"
+            android:inputType="text"
+            android:maxLines="1" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Кнопки Сохранить / Отмена -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/tilSize">
+
+        <!-- Отмена -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancel"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="Отмена" />
+
+        <!-- Сохранить -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Сохранить" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

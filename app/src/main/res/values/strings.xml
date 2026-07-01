@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">ГИС Регистрация</string>
+
+    <!-- Menu -->
+    <string name="menu_sections">Секции</string>
+    <string name="menu_reports">Отчёты</string>
+    <string name="menu_settings">Настройки</string>
+    <string name="menu_info">Справка</string>
+
+    <!-- Sections -->
+    <string name="sections_title">Секции кладбища</string>
+    <string name="section_count">Захоронений: %d</string>
+    <string name="add_section">Добавить секцию</string>
+    <string name="section_name">Название секции</string>
+    <string name="section_name_hint">Например: А1</string>
+    <string name="section_description">Описание (необязательно)</string>
+
+    <!-- Burials -->
+    <string name="burials_title">Захоронения</string>
+    <string name="add_burial">Добавить захоронение</string>
+    <string name="burial_row_place">Ряд: %1$d, Место: %2$d</string>
+
+    <!-- Photos -->
+    <string name="photo_main">Основное фото</string>
+    <string name="photo_right">Фото справа</string>
+    <string name="photo_left">Фото слева</string>
+    <string name="photo_structure">Фото сооружения</string>
+    <string name="photo_plate">Фото таблички</string>
+    <string name="take_photo">Снять фото</string>
+    <string name="from_gallery">Из галереи</string>
+
+    <!-- Basic info -->
+    <string name="basic_info_title">Основное</string>
+    <string name="burial_type">Тип захоронения</string>
+    <string name="type_ordinary">Обычное</string>
+    <string name="type_military">Воинское</string>
+    <string name="type_famous">Известного человека</string>
+    <string name="type_family">Семейное</string>
+    <string name="is_cared">Ухоженное</string>
+    <string name="has_fence">Ограда</string>
+    <string name="row_number">Ряд</string>
+    <string name="place_number">Место</string>
+    <string name="size">Размер (м)</string>
+    <string name="size_hint">Например: 2x1.5</string>
+
+    <!-- Actions -->
+    <string name="new_row">Н/Р (Новый ряд)</string>
+    <string name="new_row_reverse">Н/Р/Р (Новый ряд, обратный)</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete">Удалить</string>
+    <string name="edit">Редактировать</string>
+    <string name="copy_previous">Скопировать из предыдущего</string>
+
+    <!-- Structures -->
+    <string name="structures_title">Могилы</string>
+    <string name="structure_number">Сооружение №%d</string>
+    <string name="add_structure">Добавить сооружение</string>
+    <string name="structure_count">Сооружений: %d</string>
+
+    <!-- Person -->
+    <string name="person_surname">Фамилия</string>
+    <string name="person_first_name">Имя</string>
+    <string name="person_patronymic">Отчество</string>
+    <string name="birth_date">Дата рождения</string>
+    <string name="death_date">Дата смерти</string>
+    <string name="date_hint">Например: 01.01.1950</string>
+
+    <!-- Reports -->
+    <string name="reports_title">Отчёты</string>
+    <string name="report_by_section">По секции</string>
+    <string name="report_by_cemetery">По кладбищу</string>
+    <string name="report_format">Формат</string>
+    <string name="format_docx">DOCX</string>
+    <string name="format_pdf">PDF</string>
+    <string name="include_photos">Включить фото</string>
+    <string name="include_structures">Включить сооружения</string>
+    <string name="only_military">Только воинские</string>
+    <string name="date_from">С</string>
+    <string name="date_to">По</string>
+    <string name="preview">Предпросмотр</string>
+    <string name="generate">Сформировать</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="server_section">Сервер</string>
+    <string name="server_url">Адрес сервера</string>
+    <string name="server_port">Порт</string>
+    <string name="api_key">API ключ</string>
+    <string name="test_connection">Проверить соединение</string>
+    <string name="connection_success">Соединение успешно</string>
+    <string name="connection_error">Ошибка соединения</string>
+    <string name="data_section">Данные</string>
+    <string name="db_path">Путь к базе данных</string>
+    <string name="export_db">Экспорт БД</string>
+    <string name="import_db">Импорт БД</string>
+    <string name="photo_section">Фотографии</string>
+    <string name="photo_quality">Качество фото</string>
+    <string name="photo_size">Максимальный размер фото</string>
+    <string name="about_section">О приложении</string>
+    <string name="version">Версия</string>
+    <string name="clear_data">Очистить все данные</string>
+    <string name="clear_data_confirm">Вы уверены, что хотите удалить все данные?</string>
+
+    <!-- Messages -->
+    <string name="saved_successfully">Сохранено успешно</string>
+    <string name="saving_error">Ошибка сохранения</string>
+    <string name="deleted_successfully">Удалено успешно</string>
+    <string name="delete_confirm">Вы уверены, что хотите удалить?</string>
+    <string name="no_data">Нет данных</string>
+    <string name="no_sections">Нет секций. Добавьте первую секцию.</string>
+    <string name="no_burials">Нет захоронений. Добавьте первое захоронение.</string>
+    <string name="loading">Загрузка…</string>
+    <string name="processing">Обработка…</string>
+    <string name="generating_report">Формирование отчёта…</string>
+
+    <!-- Permissions -->
+    <string name="camera_permission_required">Требуется разрешение на камеру</string>
+    <string name="storage_permission_required">Требуется разрешение на хранение</string>
+
+    <!-- Info -->
+    <string name="info_title">Информация</string>
+    <string name="info_created">Создано</string>
+    <string name="info_section">Секция</string>
+</resources>

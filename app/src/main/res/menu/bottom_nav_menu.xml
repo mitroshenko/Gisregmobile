@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Меню навигации для MainActivity
+    Три вкладки: Могилы, Основное, Фото
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navAdditional"
+        android:icon="@drawable/ic_grave"
+        android:title="Могилы" />
+    <item
+        android:id="@+id/navBasic"
+        android:icon="@drawable/ic_basic"
+        android:title="Основное" />
+    <item
+        android:id="@+id/navPhoto"
+        android:icon="@drawable/ic_camera"
+        android:title="Фото" />
+</menu>

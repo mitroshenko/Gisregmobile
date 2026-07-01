@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Шаблон элемента сооружения в горизонтальном RecyclerView (PhotoAddFragment)
+    Содержит кнопку фото сооружения и кнопку фото таблички
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:layout_marginEnd="8dp"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="4dp">
+
+    <!-- Номер сооружения -->
+    <TextView
+        android:id="@+id/tvStructureNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="№1"
+        android:textColor="#212121"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Кнопка добавления фото сооружения -->
+    <ImageButton
+        android:id="@+id/btnStructurePhoto"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_photo_button_small"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_add_photo"
+        android:contentDescription="Фото сооружения" />
+
+    <!-- Уменьшенное фото сооружения (скрыто, пока фото не добавлено) -->
+    <ImageView
+        android:id="@+id/ivStructurePhoto"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="4dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <!-- Кнопка добавления фото таблички -->
+    <ImageButton
+        android:id="@+id/btnPlatePhoto"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_photo_button_small"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_add_plate"
+        android:contentDescription="Фото таблички" />
+
+    <!-- Уменьшенное фото таблички (скрыто, пока фото не добавлено) -->
+    <ImageView
+        android:id="@+id/ivPlatePhoto"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="4dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+</LinearLayout>

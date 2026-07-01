@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Внутреннее хранилище приложения -->
+    <files-path name="photos" path="photos/" />
+
+    <!-- Внешнее хранилище -->
+    <external-files-path name="external_files" path="." />
+
+    <!-- Кэш -->
+    <cache-path name="cache" path="." />
+
+    <!-- Внешний кэш -->
+    <external-cache-path name="external_cache" path="." />
+</paths>

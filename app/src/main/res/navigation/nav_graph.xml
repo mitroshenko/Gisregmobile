@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Навигационный граф MainActivity
+    Связывает фрагменты с BottomNavigationView
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/navPhoto">
+
+    <!-- Фрагмент фото (отображается первым) -->
+    <fragment
+        android:id="@+id/navPhoto"
+        android:name="com.example.gisregmobile.presentation.card.fragments.PhotoAddFragment"
+        android:label="Фото" />
+
+    <!-- Фрагмент основных данных -->
+    <fragment
+        android:id="@+id/navBasic"
+        android:name="com.example.gisregmobile.presentation.card.fragments.BasicFragment"
+        android:label="Основное" />
+
+    <!-- Фрагмент могил/сооружений -->
+    <fragment
+        android:id="@+id/navAdditional"
+        android:name="com.example.gisregmobile.presentation.card.fragments.AdditionalFragment"
+        android:label="Могилы" />
+
+</navigation>

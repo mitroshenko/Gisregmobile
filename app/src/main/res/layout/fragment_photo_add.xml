@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Фрагмент добавления фотографий (PhotoAddFragment)
+    Содержит кнопки для вызова камеры и уменьшенные фото
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- === ВЕРХНЯЯ ПАНЕЛЬ === -->
+
+    <!-- Кнопка "Отмена" (левый верхний угол) -->
+    <ImageButton
+        android:id="@+id/btnCancel"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_margin="8dp"
+        android:background="@drawable/bg_button_cancel"
+        android:src="@drawable/ic_close"
+        android:contentDescription="Отмена"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Кнопка "Сохранить" (правый верхний угол) -->
+    <ImageButton
+        android:id="@+id/btnSave"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_margin="8dp"
+        android:background="@drawable/bg_button_save"
+        android:src="@drawable/ic_save"
+        android:contentDescription="Сохранить"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Кнопка фото в предыдущую карточку (под кнопкой Отмена) -->
+    <ImageButton
+        android:id="@+id/btnPrevCardPhoto"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_margin="8dp"
+        android:background="@drawable/bg_button_prev"
+        android:src="@drawable/ic_prev_card"
+        android:contentDescription="Фото в предыдущую карточку"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnCancel" />
+
+    <!-- === КНОПКИ ДОБАВЛЕНИЯ ФОТО === -->
+
+    <!-- Верхний ряд: фото слева, основное фото, фото справа -->
+
+    <!-- Кнопка добавить "основное фото" (центр, стрелочка вверх) -->
+    <ImageButton
+        android:id="@+id/btnMainPhoto"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_photo_button"
+        android:src="@drawable/ic_arrow_up"
+        android:contentDescription="Основное фото"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Кнопка добавить "фото справа" (правее основного, стрелочка в верхний левый угол) -->
+    <ImageButton
+        android:id="@+id/btnRightPhoto"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bg_photo_button"
+        android:src="@drawable/ic_arrow_up_left"
+        android:contentDescription="Фото справа"
+        app:layout_constraintStart_toEndOf="@id/btnMainPhoto"
+        app:layout_constraintTop_toTopOf="@id/btnMainPhoto" />
+
+    <!-- Кнопка добавить "фото слева" (левее основного, стрелочка в верхний правый угол) -->
+    <ImageButton
+        android:id="@+id/btnLeftPhoto"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_photo_button"
+        android:src="@drawable/ic_arrow_up_right"
+        android:contentDescription="Фото слева"
+        app:layout_constraintEnd_toStartOf="@id/btnMainPhoto"
+        app:layout_constraintTop_toTopOf="@id/btnMainPhoto" />
+
+    <!-- === СООРУЖЕНИЯ (RecyclerView с горизонтальной прокруткой) === -->
+
+    <!-- Горизонтальный RecyclerView для сооружений -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvStructures"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@id/llInfoBar"
+        app:layout_constraintEnd_toStartOf="@id/btnAddStructure"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnMainPhoto" />
+
+    <!-- Кнопка добавления нового сооружения -->
+    <ImageButton
+        android:id="@+id/btnAddStructure"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="8dp"
+        android:background="@drawable/bg_add_structure"
+        android:src="@drawable/ic_add_structure"
+        android:contentDescription="Добавить сооружение"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnSave" />
+
+    <!-- Кнопка копирования предыдущего фото -->
+    <ImageButton
+        android:id="@+id/btnCopyPrevPhoto"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="8dp"
+        android:background="@drawable/bg_copy_button"
+        android:src="@drawable/ic_copy"
+        android:contentDescription="Копировать предыдущее фото"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnAddStructure" />
+
+    <!-- === ИНФОРМАЦИОННАЯ ПАНЕЛЬ (над вкладками) === -->
+    <LinearLayout
+        android:id="@+id/llInfoBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#F5F5F5"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- Ряд -->
+        <TextView
+            android:id="@+id/tvInfoRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Р: 1"
+            android:textColor="#212121"
+            android:textSize="14sp" />
+
+        <!-- Место -->
+        <TextView
+            android:id="@+id/tvInfoPlace"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="М: 1"
+            android:textColor="#212121"
+            android:textSize="14sp" />
+
+        <!-- Ограда -->
+        <TextView
+            android:id="@+id/tvInfoFence"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="Огр: Нет"
+            android:textColor="#212121"
+            android:textSize="14sp" />
+
+        <!-- Ухоженное -->
+        <TextView
+            android:id="@+id/tvInfoCared"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="Ухож: Нет"
+            android:textColor="#212121"
+            android:textSize="14sp" />
+
+        <!-- Тип захоронения -->
+        <TextView
+            android:id="@+id/tvInfoType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="Обычное"
+            android:textColor="#212121"
+            android:textSize="14sp" />
+
+        <!-- Поле ввода размера -->
+        <EditText
+            android:id="@+id/etInfoSize"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_size_input"
+            android:hint="Размер"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
